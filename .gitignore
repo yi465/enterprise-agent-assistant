@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 *.db
+data/
 .DS_Store
 eval/report_*.json
 eval/*.log

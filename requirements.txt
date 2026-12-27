@@ -3,6 +3,7 @@ uvicorn[standard]
 pydantic-settings
 httpx
 langgraph
+langgraph-checkpoint-sqlite
 langchain-openai
 langchain-core
 pytest
