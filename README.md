@@ -2,7 +2,7 @@
 
 一个**个人项目**：在已有“企业文档 RAG 后端”之上，用 **LangGraph** 做上层多轮 Agent 编排——模型自己决定是否调用工具、支持多轮会话、写操作（创建工单）必须**人工确认**、会话与中断状态持久化到 SQLite，并配有 **500 条 Agent 评测集**。
 
-> 进度：Day 3 完成（本地 git 已提交；GitHub 远程仓库待创建）。
+> 进度：Day 3 完成，已开源：https://github.com/yi465/enterprise-agent-assistant 。
 > Day 1：状态图 + 多轮会话 + `search_docs` 工具 + 接口 + 7 tests。
 > Day 2：`create_ticket` 写操作 + `interrupt` 人工确认 + `tool_calls` 日志 + `SqliteSaver` 持久化 + 30 条 Agent 评测 + 16 tests。
 > Day 3：500 条 Agent 评测集（旧 300 + 新 200）生成与校验 + 5 worker 并发评测 **500/500** + 开发/学习文档双版本 + 简历同步（Agent 项目替换原金融项目）。
@@ -195,5 +195,5 @@ docker compose exec -T agent python scripts/eval_agent.py --dataset eval/agent_e
 - 持久化用 SQLite（单机/单 worker 够用；多 worker 并发的正式方案可换 Postgres checkpointer）；`data/` 不进 git；重建镜像会清空容器内 `data/`（正式部署可挂 volume）；
 - 评测脚本 `--workers` 并发依赖 `SqliteSaver` 内部锁 + 工单连接 `timeout=15`；500 条实测并发 5 通过；正式高并发评测/线上多 worker 应换 Postgres/独立评测库；
 - 知识边界：Agent **没有自己的知识库、也不上网**；`search_docs` 调的是旧 RAG 项目的 `/retrieve`（本地 pgvector 300 文档/900 chunks）；模型（DeepSeek）只负责生成与选择工具，不负责记忆/查库/开单，这些由 LangGraph + 工具 + SQLite 提供；
-- 还缺：GitHub 远程仓库（本地 git 已提交）、SSE 流式、多 worker 压测、用户鉴权/角色、工单查询鉴权；
+- 还缺：SSE 流式、多 worker 压测、用户鉴权/角色、工单查询鉴权；
 - RAG 合成数据里“员工手册试用期 1 个月 vs 入职指南固定 3 个月”的冲突仍存在，Agent 会如实提示“两处不一致”，RAG 的 keyword 指标测不出冲突。
