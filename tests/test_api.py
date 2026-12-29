@@ -57,3 +57,44 @@ def test_chat_empty_message_400(monkeypatch):
     monkeypatch.setattr(agent_api, "run_turn", lambda sid, msg: {})  # 不应被调用到
     r = client.post("/api/v1/agent/chat", json={"message": "   "})
     assert r.status_code == 400
+
+
+def test_approve_ok(monkeypatch):
+    monkeypatch.setattr(
+        agent_api,
+        "approve",
+        lambda sid, approved: {
+            "session_id": sid,
+            "status": "completed",
+            "answer": "工单已创建 [1]",
+            "citations": [],
+            "steps": 2,
+            "max_steps": 4,
+            "tool_calls": [],
+            "pending": None,
+        },
+    )
+    r = client.post("/api/v1/agent/approve", json={"session_id": "s1", "approved": True})
+    assert r.status_code == 200
+    assert r.json()["status"] == "completed"
+    assert "工单已创建" in r.json()["answer"]
+
+
+def test_approve_no_pending_409(monkeypatch):
+    def raise_none(sid, approved):
+        raise agent_api.NoPendingApproval("该会话没有待确认的操作")
+
+    monkeypatch.setattr(agent_api, "approve", raise_none)
+    r = client.post("/api/v1/agent/approve", json={"session_id": "s1", "approved": True})
+    assert r.status_code == 409
+
+
+def test_tickets_list(monkeypatch):
+    monkeypatch.setattr(
+        agent_api.tickets,
+        "list_tickets",
+        lambda session_id=None: [{"id": "tk-1", "session_id": "s1", "title": "投影仪坏了"}],
+    )
+    r = client.get("/api/v1/agent/tickets?session_id=s1")
+    assert r.status_code == 200
+    assert r.json()["tickets"][0]["id"] == "tk-1"

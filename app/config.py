@@ -20,5 +20,9 @@ class Settings(BaseSettings):
     agent_top_k: int = 5           # search_docs 默认取回几条片段
     agent_min_score: float = 0.35  # RAG 检索的相似度阈值
 
+    # 持久化存储（Day 2）
+    checkpoint_db_path: str = "data/checkpoints.sqlite"  # LangGraph 会话/中断状态
+    tickets_db_path: str = "data/tickets.sqlite"         # 工单表
+
 
 settings = Settings()

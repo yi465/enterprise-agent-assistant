@@ -54,4 +54,14 @@ def search_docs(query: str, top_k: int = 5) -> str:
     return search_rag(query, top_k)["context"]
 
 
-TOOLS = [search_docs]   # 交给 model.bind_tools 的工具清单
+@tool
+def create_ticket(title: str, description: str = "", priority: str = "normal") -> str:
+    """创建一个行政/IT 工单。只在用户明确要求“创建工单/报修/提工单”时使用。
+    title 简短概括问题；description 补充细节；priority 只能是 low / normal / high。
+    """
+    # 这是“写操作”：模型请求后不会直接执行！
+    # graph.py 的 tools_node 会先 interrupt() 让用户确认，同意后才调用 tickets.create_ticket 写库。
+    raise RuntimeError("create_ticket 必须经过人工确认，由 graph 的 tools_node 执行")
+
+
+TOOLS = [search_docs, create_ticket]   # 交给 model.bind_tools 的工具清单

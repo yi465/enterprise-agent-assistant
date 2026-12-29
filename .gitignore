@@ -7,4 +7,7 @@ __pycache__/
 data/
 .DS_Store
 eval/report_*.json
+eval/data/
+eval/_*.json
+eval/_*.txt
 eval/*.log

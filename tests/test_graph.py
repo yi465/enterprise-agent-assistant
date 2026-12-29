@@ -102,6 +102,50 @@ def test_graph_multi_turn_memory(monkeypatch):
     assert r2["citations"] == []
 
 
+def test_search_inherits_entity_from_history(monkeypatch):
+    # 模型补充检索时 query 没带“福州分公司”，工具层应从历史里补上
+    captured = {}
+
+    def fake_search(query, top_k=None):
+        captured["query"] = query
+        return {"context": "[1] 福州资料", "hits": [_hit()], "error": False}
+
+    monkeypatch.setattr(graph_mod, "search_rag", fake_search)
+    fake = FakeLLM(
+        [
+            AIMessage(
+                content="",
+                tool_calls=[
+                    {
+                        "name": "search_docs",
+                        "args": {"query": "密码多久更换一次"},
+                        "id": "c1",
+                        "type": "tool_call",
+                    }
+                ],
+            ),
+            AIMessage(content="密码每 60 天更换一次 [1]。"),
+        ]
+    )
+    graph = graph_mod.build_graph(llm=fake, checkpointer=MemorySaver())
+    graph.invoke(
+        {
+            "messages": [
+                HumanMessage(content="在福州分公司，新员工试用期一般为几个月？"),
+                AIMessage(content="在福州分公司，新员工试用期为 1 个月 [1]。"),
+                HumanMessage(content="那密码多久更换一次？"),
+            ],
+            "steps": 0,
+            "citations": [],
+            "session_id": "t-ent",
+            "tool_calls": [],
+        },
+        {"configurable": {"thread_id": "t-ent"}},
+    )
+    assert "在福州分公司" in captured["query"]
+    assert "密码多久更换一次" in captured["query"]
+
+
 def test_graph_max_steps(monkeypatch):
     monkeypatch.setattr(
         graph_mod,

@@ -1,0 +1,941 @@
+{
+  "total": 30,
+  "success": 30,
+  "success_rate": 1.0,
+  "avg_steps": 2.5,
+  "by_type": {
+    "search": {
+      "n": 14,
+      "ok": 14
+    },
+    "no_answer": {
+      "n": 4,
+      "ok": 4
+    },
+    "followup": {
+      "n": 6,
+      "ok": 6
+    },
+    "ticket": {
+      "n": 6,
+      "ok": 6
+    }
+  },
+  "bad_cases": [],
+  "results": [
+    {
+      "id": "si106",
+      "type": "search",
+      "sub_type": "simple",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "根据《华南分公司IT 支持与设备管理制度》，在华南分公司，笔记本电脑每 **5 年**更换一次 [1]。该制度还规定：入职领用笔记本电脑须签署设备领用单；设备维修期间可申请备用机；设备损坏或丢失须在 2 个工作日内报备 [1]。",
+      "citations": [
+        "it_support_policy_01.md",
+        "employee_handbook_01.md",
+        "it_support_policy_01.md",
+        "info_security_policy_01.md",
+        "onboarding_guide_01.md"
+      ],
+      "turns": [
+        {
+          "user": "在华南分公司，笔记本电脑每几年更换一次？",
+          "status": "completed",
+          "answer": "根据《华南分公司IT 支持与设备管理制度》，在华南分公司，笔记本电脑每 **5 年**更换一次 [1]。该制度还规定：入职领用笔记本电脑须签署设备领用单；设备维修期间可申请备用机；设备损坏或丢失须在 2 个工作日内报备 [1]。"
+        }
+      ]
+    },
+    {
+      "id": "si097",
+      "type": "search",
+      "sub_type": "simple",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "根据《昆明分公司IT 支持与设备管理制度》，新员工账号由 HR 发起申请，IT 在收到完整资料后 **2 个工作日内**开通 [1]。\n\n需要说明的是，《昆明分公司新员工入职指南》另提到“办公电脑和账号在入职当天由 IT 部门统一发放” [2][4]。这条规定的表述与上一项略有差异，并且这两份文件没有说明它们之间的关系。为避免执行时产生歧义，建议向所在部门的行政联系人确认以哪项为准 [4]。",
+      "citations": [
+        "it_support_policy_30.md",
+        "onboarding_guide_30.md",
+        "employee_handbook_30.md",
+        "onboarding_guide_30.md",
+        "info_security_policy_30.md"
+      ],
+      "turns": [
+        {
+          "user": "在昆明分公司，新员工账号在收到完整资料后几个工作日内开通？",
+          "status": "completed",
+          "answer": "根据《昆明分公司IT 支持与设备管理制度》，新员工账号由 HR 发起申请，IT 在收到完整资料后 **2 个工作日内**开通 [1]。\n\n需要说明的是，《昆明分公司新员工入职指南》另提到“办公电脑和账号在入职当天由 IT 部门统一发放” [2][4]。这条规定的表述与上一项略有差异，并且这两份文件没有说明它们之间的关系。为避免执行时产生歧义，建议向所在部门的行政联系人确认以哪项为准 [4]。"
+        }
+      ]
+    },
+    {
+      "id": "si133",
+      "type": "search",
+      "sub_type": "simple",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "在华东研发中心，密码长度不得少于 **8 位**，并且必须同时包含大小写字母、数字和特殊符号；密码须每 90 天更换一次，新密码不得与最近 3 次使用过的密码相同 [1]。",
+      "citations": [
+        "info_security_policy_45.md",
+        "info_security_policy_45.md",
+        "it_support_policy_45.md",
+        "info_security_policy_45.md",
+        "onboarding_guide_45.md"
+      ],
+      "turns": [
+        {
+          "user": "在华东研发中心，密码长度不得少于多少位？",
+          "status": "completed",
+          "answer": "在华东研发中心，密码长度不得少于 **8 位**，并且必须同时包含大小写字母、数字和特殊符号；密码须每 90 天更换一次，新密码不得与最近 3 次使用过的密码相同 [1]。"
+        }
+      ]
+    },
+    {
+      "id": "si024",
+      "type": "search",
+      "sub_type": "simple",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "根据现有资料，在成都分公司，补卡申请须在**5 个工作日内**提交；此外，忘记打卡每月最多补卡 4 次 [1]。",
+      "citations": [
+        "employee_handbook_14.md",
+        "it_support_policy_14.md",
+        "onboarding_guide_14.md",
+        "travel_policy_14.md",
+        "leave_policy_14.md"
+      ],
+      "turns": [
+        {
+          "user": "在成都分公司，补卡申请须在几个工作日内提交？",
+          "status": "completed",
+          "answer": "根据现有资料，在成都分公司，补卡申请须在**5 个工作日内**提交；此外，忘记打卡每月最多补卡 4 次 [1]。"
+        }
+      ]
+    },
+    {
+      "id": "si126",
+      "type": "search",
+      "sub_type": "simple",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "根据《南宁分公司信息安全规范》，在南宁分公司，密码须**每 75 天更换一次**；新密码不得与最近 6 次使用过的密码相同[1]。\n\n同一制度还规定：密码长度不得少于 12 位，且必须同时包含大小写字母、数字和特殊符号；登录系统和邮箱须开启二次验证[1]。",
+      "citations": [
+        "info_security_policy_32.md",
+        "it_support_policy_32.md",
+        "info_security_policy_32.md",
+        "employee_handbook_32.md",
+        "info_security_policy_32.md"
+      ],
+      "turns": [
+        {
+          "user": "在南宁分公司，密码须多久更换一次？",
+          "status": "completed",
+          "answer": "根据《南宁分公司信息安全规范》，在南宁分公司，密码须**每 75 天更换一次**；新密码不得与最近 6 次使用过的密码相同[1]。\n\n同一制度还规定：密码长度不得少于 12 位，且必须同时包含大小写字母、数字和特殊符号；登录系统和邮箱须开启二次验证[1]。"
+        }
+      ]
+    },
+    {
+      "id": "si129",
+      "type": "search",
+      "sub_type": "simple",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "根据《华北销售中心新员工入职指南》，新员工在入职当天须**提前 30 分钟到前台办理报到**[1]。\n\n报到当天的流程为：前台登记 → 领取工牌与办公用品 → 签订劳动合同与保密协议 → 参观办公区[1]。",
+      "citations": [
+        "onboarding_guide_47.md",
+        "employee_handbook_47.md",
+        "it_support_policy_47.md",
+        "onboarding_guide_47.md",
+        "leave_policy_47.md"
+      ],
+      "turns": [
+        {
+          "user": "在华北销售中心，入职当天请提前多少分钟到前台办理报到？",
+          "status": "completed",
+          "answer": "根据《华北销售中心新员工入职指南》，新员工在入职当天须**提前 30 分钟到前台办理报到**[1]。\n\n报到当天的流程为：前台登记 → 领取工牌与办公用品 → 签订劳动合同与保密协议 → 参观办公区[1]。"
+        }
+      ]
+    },
+    {
+      "id": "si124",
+      "type": "search",
+      "sub_type": "simple",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "根据《华北分公司员工手册》，补卡申请须在 **5 个工作日内**提交；同时，忘记打卡每月最多补卡 4 次 [1]。",
+      "citations": [
+        "employee_handbook_02.md",
+        "it_support_policy_02.md",
+        "onboarding_guide_02.md",
+        "travel_policy_02.md",
+        "leave_policy_02.md"
+      ],
+      "turns": [
+        {
+          "user": "在华北分公司，补卡申请须在几个工作日内提交？",
+          "status": "completed",
+          "answer": "根据《华北分公司员工手册》，补卡申请须在 **5 个工作日内**提交；同时，忘记打卡每月最多补卡 4 次 [1]。"
+        }
+      ]
+    },
+    {
+      "id": "si107",
+      "type": "search",
+      "sub_type": "simple",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "在大连分公司，发现信息安全事件应在 **2 小时内**报告。\n\n根据《大连分公司信息安全规范》第四部分“安全事件报告”的规定：发现密码泄露、病毒木马、数据泄露等安全事件时，应在 2 小时内向信息安全部门报告，并配合调查；不得隐瞒或删除相关记录 [1][2]。\n\n（该规范适用于大连分公司全体员工 [2]。）",
+      "citations": [
+        "info_security_policy_27.md",
+        "info_security_policy_27.md",
+        "it_support_policy_27.md",
+        "info_security_policy_27.md",
+        "onboarding_guide_27.md"
+      ],
+      "turns": [
+        {
+          "user": "在大连分公司，发现信息安全事件应在多少小时内报告？",
+          "status": "completed",
+          "answer": "在大连分公司，发现信息安全事件应在 **2 小时内**报告。\n\n根据《大连分公司信息安全规范》第四部分“安全事件报告”的规定：发现密码泄露、病毒木马、数据泄露等安全事件时，应在 2 小时内向信息安全部门报告，并配合调查；不得隐瞒或删除相关记录 [1][2]。\n\n（该规范适用于大连分公司全体员工 [2]。）"
+        }
+      ]
+    },
+    {
+      "id": "co157",
+      "type": "search",
+      "sub_type": "complex",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据《南昌分公司请假管理制度》[1][2]：\n\n1. **事假提前申请时间**：员工请事假须**至少提前 3 个工作日**申请，经直属主管审批同意后方可休假；事假期间不计发工资，全年累计事假原则上不得超过 10 天 [1]。\n\n2. **报部门负责人审批的门槛**：在 HR 系统提交请假申请时，**1 天以内由直属主管审批；连续 2 天及以上须报部门负责人审批**；请假超过 5 天还须报分管领导审批。紧急情况可先电话向直属主管报备，并在返岗后 1 个工作日内补办手续 [2]。\n\n因此答案是：**提前 3 个工作日**；**连续 2 天及以上**须报部门负责人审批。",
+      "citations": [
+        "leave_policy_36.md",
+        "employee_handbook_36.md",
+        "leave_policy_36.md",
+        "leave_policy_36.md",
+        "onboarding_guide_36.md"
+      ],
+      "turns": [
+        {
+          "user": "在南昌分公司，请事假至少提前几个工作日申请？另外，连续请假几天及以上须报部门负责人审批？",
+          "status": "completed",
+          "answer": "根据《南昌分公司请假管理制度》[1][2]：\n\n1. **事假提前申请时间**：员工请事假须**至少提前 3 个工作日**申请，经直属主管审批同意后方可休假；事假期间不计发工资，全年累计事假原则上不得超过 10 天 [1]。\n\n2. **报部门负责人审批的门槛**：在 HR 系统提交请假申请时，**1 天以内由直属主管审批；连续 2 天及以上须报部门负责人审批**；请假超过 5 天还须报分管领导审批。紧急情况可先电话向直属主管报备，并在返岗后 1 个工作日内补办手续 [2]。\n\n因此答案是：**提前 3 个工作日**；**连续 2 天及以上**须报部门负责人审批。"
+        }
+      ]
+    },
+    {
+      "id": "co201",
+      "type": "search",
+      "sub_type": "complex",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据《香港分公司差旅报销制度》[1]：\n\n**住宿标准，一线城市（北京、上海、广州、深圳）**：每人每晚不超过 **650 元**，凭增值税发票在限额内据实报销，超出部分由个人承担 [1]。\n\n参考其他城市级别限额：二线城市（省会城市及计划单列市）每人每晚不超过 400 元，其他城市每人每晚不超过 280 元 [1]。\n\n**餐费补贴**：出差期间每人每天 **80 元**，按实际出差天数计算，无需提供餐费发票；半天出差按 50 元补贴 [1][2]。\n\n另需注意：员工应在出差结束后 15 个工作日内，在费用系统提交报销单，并上传发票和出差审批单 [2]。",
+      "citations": [
+        "travel_policy_43.md",
+        "travel_policy_43.md",
+        "travel_policy_43.md",
+        "employee_handbook_43.md",
+        "leave_policy_43.md"
+      ],
+      "turns": [
+        {
+          "user": "在香港分公司，一线城市出差住宿标准是多少？另外，出差期间每天的餐费补贴是多少？",
+          "status": "completed",
+          "answer": "根据《香港分公司差旅报销制度》[1]：\n\n**住宿标准，一线城市（北京、上海、广州、深圳）**：每人每晚不超过 **650 元**，凭增值税发票在限额内据实报销，超出部分由个人承担 [1]。\n\n参考其他城市级别限额：二线城市（省会城市及计划单列市）每人每晚不超过 400 元，其他城市每人每晚不超过 280 元 [1]。\n\n**餐费补贴**：出差期间每人每天 **80 元**，按实际出差天数计算，无需提供餐费发票；半天出差按 50 元补贴 [1][2]。\n\n另需注意：员工应在出差结束后 15 个工作日内，在费用系统提交报销单，并上传发票和出差审批单 [2]。"
+        }
+      ]
+    },
+    {
+      "id": "mu223",
+      "type": "search",
+      "sub_type": "multihop",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据《杭州分公司IT支持与设备管理制度》和《杭州分公司新员工入职指南》，两个问题的答案如下：\n\n1. **IT 紧急故障响应时间**：无法开机、全公司网络中断等紧急故障，IT 应在 **20 分钟内响应**；普通故障则在 1 个工作日内响应，并在 2 个工作日内给出处理方案 [1]。\n2. **分配工作岗位并安排带教导师**：员工入职后 **1 个工作日内**，由直属主管分配工作岗位并安排带教导师 [1]。\n\n以上两项规定均适用于杭州分公司全体员工。",
+      "citations": [
+        "it_support_policy_11.md",
+        "info_security_policy_11.md",
+        "employee_handbook_11.md",
+        "info_security_policy_11.md",
+        "it_support_policy_11.md",
+        "onboarding_guide_11.md",
+        "onboarding_guide_11.md",
+        "employee_handbook_11.md",
+        "onboarding_guide_11.md"
+      ],
+      "turns": [
+        {
+          "user": "在杭州分公司，紧急故障 IT 应在多少分钟内响应？另外，入职后几个工作日内分配岗位并安排带教导师？",
+          "status": "completed",
+          "answer": "根据《杭州分公司IT支持与设备管理制度》和《杭州分公司新员工入职指南》，两个问题的答案如下：\n\n1. **IT 紧急故障响应时间**：无法开机、全公司网络中断等紧急故障，IT 应在 **20 分钟内响应**；普通故障则在 1 个工作日内响应，并在 2 个工作日内给出处理方案 [1]。\n2. **分配工作岗位并安排带教导师**：员工入职后 **1 个工作日内**，由直属主管分配工作岗位并安排带教导师 [1]。\n\n以上两项规定均适用于杭州分公司全体员工。"
+        }
+      ]
+    },
+    {
+      "id": "mu212",
+      "type": "search",
+      "sub_type": "multihop",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据杭州分公司的相关制度，回答如下：\n\n**1. 关于忘记打卡补卡次数**\n忘记打卡每月最多补卡 **5 次**，并且须在 1 个工作日内提交补卡申请 [1]。\n\n**2. 关于密码长度**\n密码长度不得少于 **10 位**，且必须同时包含大小写字母、数字和特殊符号；密码须每 60 天更换一次，新密码不得与最近 5 次使用过的密码相同 [1]。",
+      "citations": [
+        "employee_handbook_11.md",
+        "leave_policy_11.md",
+        "it_support_policy_11.md",
+        "leave_policy_11.md",
+        "leave_policy_11.md",
+        "info_security_policy_11.md",
+        "info_security_policy_11.md",
+        "onboarding_guide_11.md"
+      ],
+      "turns": [
+        {
+          "user": "在杭州分公司，忘记打卡每月最多补卡几次？另外，密码长度不得少于多少位？",
+          "status": "completed",
+          "answer": "根据杭州分公司的相关制度，回答如下：\n\n**1. 关于忘记打卡补卡次数**\n忘记打卡每月最多补卡 **5 次**，并且须在 1 个工作日内提交补卡申请 [1]。\n\n**2. 关于密码长度**\n密码长度不得少于 **10 位**，且必须同时包含大小写字母、数字和特殊符号；密码须每 60 天更换一次，新密码不得与最近 5 次使用过的密码相同 [1]。"
+        }
+      ]
+    },
+    {
+      "id": "lo257",
+      "type": "search",
+      "sub_type": "long_context",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "西宁分公司的规定是：**评估结果在 7 个工作日内反馈**。\n\n具体流程是：试用期结束前 7 个工作日，员工须在 HR 系统发起转正申请，由直属主管和 HR 评估，评估结果在 7 个工作日内反馈 [1]。\n\n补充说明：西宁分公司员工手册中“试用期与转正”一节只写了“试用期结束后由直属主管和 HR 共同评估，评估通过后转正”，未提及反馈时限 [2]；反馈时限以入职指南为准。另外提醒，两份材料对试用期长度的表述不一致：入职指南写 3 个月 [1]，员工手册写 2 个月 [2]。整理学习材料时，建议按附则“制度不一致的，以最新发布版本为准；具体执行标准以所属分支机构发布的最新版本为准”向归口部门确认 [3]。",
+      "citations": [
+        "onboarding_guide_39.md",
+        "employee_handbook_39.md",
+        "onboarding_guide_39.md",
+        "employee_handbook_39.md",
+        "it_support_policy_39.md"
+      ],
+      "turns": [
+        {
+          "user": "最近在整理部门的制度学习材料，有几条不太确定，想对照公司最新制度确认：在西宁分公司，转正评估结果在几个工作日内反馈？",
+          "status": "completed",
+          "answer": "西宁分公司的规定是：**评估结果在 7 个工作日内反馈**。\n\n具体流程是：试用期结束前 7 个工作日，员工须在 HR 系统发起转正申请，由直属主管和 HR 评估，评估结果在 7 个工作日内反馈 [1]。\n\n补充说明：西宁分公司员工手册中“试用期与转正”一节只写了“试用期结束后由直属主管和 HR 共同评估，评估通过后转正”，未提及反馈时限 [2]；反馈时限以入职指南为准。另外提醒，两份材料对试用期长度的表述不一致：入职指南写 3 个月 [1]，员工手册写 2 个月 [2]。整理学习材料时，建议按附则“制度不一致的，以最新发布版本为准；具体执行标准以所属分支机构发布的最新版本为准”向归口部门确认 [3]。"
+        }
+      ]
+    },
+    {
+      "id": "lo256",
+      "type": "search",
+      "sub_type": "long_context",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "根据《华北销售中心IT支持与设备管理制度》，设备损坏或丢失须在 **3 个工作日内**报备 [1]。\n\n另：如果您指的是密码泄露、病毒木马、数据泄露等安全事件，则要求在 2 小时内报告信息安全部门 [2][5]，请注意区分这两类时限。",
+      "citations": [
+        "it_support_policy_47.md",
+        "info_security_policy_47.md",
+        "employee_handbook_47.md",
+        "it_support_policy_47.md",
+        "info_security_policy_47.md"
+      ],
+      "turns": [
+        {
+          "user": "我们部门下个月要安排一批同事出差并处理报销，作为新入职的行政助理，我想先确认一下规定：在华北销售中心，设备损坏或丢失须在几个工作日内报备？",
+          "status": "completed",
+          "answer": "根据《华北销售中心IT支持与设备管理制度》，设备损坏或丢失须在 **3 个工作日内**报备 [1]。\n\n另：如果您指的是密码泄露、病毒木马、数据泄露等安全事件，则要求在 2 小时内报告信息安全部门 [2][5]，请注意区分这两类时限。"
+        }
+      ]
+    },
+    {
+      "id": "no294",
+      "type": "no_answer",
+      "sub_type": "no_answer",
+      "ok": true,
+      "detail": {
+        "refusal_ok": true,
+        "tool_ok": true
+      },
+      "steps": 3,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据现有资料无法回答该问题。\n\n我检索了华中分公司的相关制度文档，包括员工手册、信息安全规范、新员工入职指南和请假管理制度，但其中均未涉及员工持股计划（或股权激励、股票期权）的任何规定 [1][2][3][4][5]。\n\n建议你向所在部门的行政联系人咨询，或向制度归口部门（行政与人力资源部门）反馈，由该归口部门统一解释 [3]。",
+      "citations": [
+        "employee_handbook_03.md",
+        "info_security_policy_03.md",
+        "onboarding_guide_03.md",
+        "leave_policy_03.md",
+        "employee_handbook_03.md"
+      ],
+      "turns": [
+        {
+          "user": "在华中分公司，员工持股计划是怎么规定的？",
+          "status": "completed",
+          "answer": "根据现有资料无法回答该问题。\n\n我检索了华中分公司的相关制度文档，包括员工手册、信息安全规范、新员工入职指南和请假管理制度，但其中均未涉及员工持股计划（或股权激励、股票期权）的任何规定 [1][2][3][4][5]。\n\n建议你向所在部门的行政联系人咨询，或向制度归口部门（行政与人力资源部门）反馈，由该归口部门统一解释 [3]。"
+        }
+      ]
+    },
+    {
+      "id": "no273",
+      "type": "no_answer",
+      "sub_type": "no_answer",
+      "ok": true,
+      "detail": {
+        "refusal_ok": true,
+        "tool_ok": true
+      },
+      "steps": 3,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据现有资料无法回答该问题。\n\n我已在制度库中检索了上海分公司员工手册、IT 支持制度、信息安全规范、请假管理制度、入职指南等文件，但其中没有任何关于健身房等设施开放时间的规定，也没有“健身房”或“活动室开放时间”的内容 [1][2][3][4][5]。建议向上海分公司行政或 HR 部门咨询。",
+      "citations": [
+        "employee_handbook_08.md",
+        "it_support_policy_08.md",
+        "info_security_policy_08.md",
+        "leave_policy_08.md",
+        "onboarding_guide_08.md"
+      ],
+      "turns": [
+        {
+          "user": "在上海分公司，健身房开放时间是怎么规定的？",
+          "status": "completed",
+          "answer": "根据现有资料无法回答该问题。\n\n我已在制度库中检索了上海分公司员工手册、IT 支持制度、信息安全规范、请假管理制度、入职指南等文件，但其中没有任何关于健身房等设施开放时间的规定，也没有“健身房”或“活动室开放时间”的内容 [1][2][3][4][5]。建议向上海分公司行政或 HR 部门咨询。"
+        }
+      ]
+    },
+    {
+      "id": "no295",
+      "type": "no_answer",
+      "sub_type": "no_answer",
+      "ok": true,
+      "detail": {
+        "refusal_ok": true,
+        "tool_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "search_docs"
+      ],
+      "answer": "根据现有资料无法回答该问题。\n\n我检索了东北分公司的相关制度文件（包括员工手册、差旅报销制度、请假管理制度、新员工入职指南），其中都没有涉及公司班车路线的规定 [1][2][3][4][5]。建议你向所在部门的行政联系人咨询，或请 HR 部门确认是否有专门的后勤或班车管理规定。",
+      "citations": [
+        "employee_handbook_06.md",
+        "travel_policy_06.md",
+        "leave_policy_06.md",
+        "onboarding_guide_06.md",
+        "travel_policy_06.md"
+      ],
+      "turns": [
+        {
+          "user": "在东北分公司，公司班车路线是怎么规定的？",
+          "status": "completed",
+          "answer": "根据现有资料无法回答该问题。\n\n我检索了东北分公司的相关制度文件（包括员工手册、差旅报销制度、请假管理制度、新员工入职指南），其中都没有涉及公司班车路线的规定 [1][2][3][4][5]。建议你向所在部门的行政联系人咨询，或请 HR 部门确认是否有专门的后勤或班车管理规定。"
+        }
+      ]
+    },
+    {
+      "id": "no285",
+      "type": "no_answer",
+      "sub_type": "no_answer",
+      "ok": true,
+      "detail": {
+        "refusal_ok": true,
+        "tool_ok": true
+      },
+      "steps": 3,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据现有资料无法回答该问题。\n\n我检索了呼和浩特分公司员工手册、请假管理制度、差旅报销制度和新员工入职指南等资料，均未涉及补充医疗保险的规定；这些资料只提到病假期间工资按国家和当地相关规定执行 [2]。\n\n因此，无法回答呼和浩特分公司补充医疗保险的具体规定。如有相关疑问，建议按制度中的通用说明，向所在部门行政联系人咨询，或向制度归口部门（行政与人力资源部门）反馈确认 [5]。",
+      "citations": [
+        "employee_handbook_41.md",
+        "leave_policy_41.md",
+        "travel_policy_41.md",
+        "leave_policy_41.md",
+        "employee_handbook_41.md",
+        "onboarding_guide_41.md"
+      ],
+      "turns": [
+        {
+          "user": "在呼和浩特分公司，补充医疗保险是怎么规定的？",
+          "status": "completed",
+          "answer": "根据现有资料无法回答该问题。\n\n我检索了呼和浩特分公司员工手册、请假管理制度、差旅报销制度和新员工入职指南等资料，均未涉及补充医疗保险的规定；这些资料只提到病假期间工资按国家和当地相关规定执行 [2]。\n\n因此，无法回答呼和浩特分公司补充医疗保险的具体规定。如有相关疑问，建议按制度中的通用说明，向所在部门行政联系人咨询，或向制度归口部门（行政与人力资源部门）反馈确认 [5]。"
+        }
+      ]
+    },
+    {
+      "id": "fu01",
+      "type": "followup",
+      "sub_type": "multi_turn",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 4,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据《昆明分公司新员工入职指南》，在昆明分公司，新员工入职当天应提前 20 分钟到前台办理报到手续[1]。同时，入职还需携带身份证原件、学历学位证书原件、上一家公司离职证明（如有）以及指定银行的银行卡复印件[1]。",
+      "citations": [
+        "onboarding_guide_30.md",
+        "employee_handbook_30.md",
+        "it_support_policy_30.md",
+        "onboarding_guide_30.md",
+        "leave_policy_30.md"
+      ],
+      "turns": [
+        {
+          "user": "在昆明分公司，迟到或早退多少分钟以上按旷工半天处理？",
+          "status": "completed",
+          "answer": "根据《昆明分公司员工手册（节选）》中关于工作时间与考勤的规定，在昆明分公司，迟到或早退20分钟以上按旷工半天处理；此外，连续旷工3天视为严重违纪[1]。"
+        },
+        {
+          "user": "那入职当天请提前多少分钟到前台办理报到？",
+          "status": "completed",
+          "answer": "根据《昆明分公司新员工入职指南》，在昆明分公司，新员工入职当天应提前 20 分钟到前台办理报到手续[1]。同时，入职还需携带身份证原件、学历学位证书原件、上一家公司离职证明（如有）以及指定银行的银行卡复印件[1]。"
+        }
+      ]
+    },
+    {
+      "id": "fu02",
+      "type": "followup",
+      "sub_type": "multi_turn",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 4,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "在哈尔滨分公司，忘记打卡后**每月最多可补卡 2 次**，并且必须在 2 个工作日内提交补卡申请[1]。\n\n其他考勤要点如下[1]：公司实行标准工时制，工作时间为周一至周五 9:00–18:00，午休时间为 12:00–13:00；员工上下班须本人打卡；迟到或早退 45 分钟以上按旷工半天处理，连续旷工 3 天视为严重违纪。",
+      "citations": [
+        "employee_handbook_28.md",
+        "it_support_policy_28.md",
+        "leave_policy_28.md",
+        "leave_policy_28.md",
+        "leave_policy_28.md"
+      ],
+      "turns": [
+        {
+          "user": "在哈尔滨分公司，二线城市出差住宿标准是多少？",
+          "status": "completed",
+          "answer": "在哈尔滨分公司，员工出差到二线城市，住宿费标准是**每人每晚不超过 400 元**。\n\n根据《哈尔滨分公司差旅报销制度》的住宿标准[1]：\n\n- 一线城市（北京、上海、广州、深圳）：每人每晚不超过 650 元；\n- **二线城市（省会城市及计划单列市）：每人每晚不超过 400 元**；\n- 其他城市：每人每晚不超过 280 元。\n\n住宿费需要凭增值税发票在限额内据实报销，超出限额的部分由个人承担[1]。另外，同一次出差只能报销一次住宿费；如果因公延期，需要提前向直属主管报备[2]。"
+        },
+        {
+          "user": "那忘记打卡每月最多补卡几次？",
+          "status": "completed",
+          "answer": "在哈尔滨分公司，忘记打卡后**每月最多可补卡 2 次**，并且必须在 2 个工作日内提交补卡申请[1]。\n\n其他考勤要点如下[1]：公司实行标准工时制，工作时间为周一至周五 9:00–18:00，午休时间为 12:00–13:00；员工上下班须本人打卡；迟到或早退 45 分钟以上按旷工半天处理，连续旷工 3 天视为严重违纪。"
+        }
+      ]
+    },
+    {
+      "id": "fu03",
+      "type": "followup",
+      "sub_type": "multi_turn",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 4,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据《长春分公司差旅报销制度》，住宿费按城市级别限额报销，二线城市（省会城市及计划单列市）每人每晚不超过 300 元，凭增值税发票在限额内据实报销，超出部分由个人承担 [1]。\n\n补充相关标准：\n- 一线城市（北京、上海、广州、深圳）每人每晚不超过 700 元；其他城市每人每晚不超过 280 元 [1]。\n- 同一次出差只能报销一次住宿费 [2]。\n- 需在出差结束后 10 个工作日内提交报销单，并上传发票和出差审批单 [2]。",
+      "citations": [
+        "travel_policy_29.md",
+        "travel_policy_29.md",
+        "travel_policy_29.md",
+        "employee_handbook_29.md",
+        "leave_policy_29.md"
+      ],
+      "turns": [
+        {
+          "user": "在长春分公司，转正评估结果在几个工作日内反馈？",
+          "status": "completed",
+          "answer": "在长春分公司，转正评估结果会在 **3 个工作日内**反馈：试用期结束前 15 个工作日，员工须在 HR 系统发起转正申请，由直属主管和 HR 进行评估，评估结果在 3 个工作日内反馈 [1]。\n\n补充提醒：关于试用期长度，两份资料的表述不一致：《长春分公司新员工入职指南》写“试用期一般为 3 个月” [1]，而《长春分公司员工手册（节选）》写“试用期一般为 2 个月” [2]。建议向所在部门行政联系人或制度归口部门确认以哪个版本为准 [3]。"
+        },
+        {
+          "user": "那二线城市出差住宿标准是多少？",
+          "status": "completed",
+          "answer": "根据《长春分公司差旅报销制度》，住宿费按城市级别限额报销，二线城市（省会城市及计划单列市）每人每晚不超过 300 元，凭增值税发票在限额内据实报销，超出部分由个人承担 [1]。\n\n补充相关标准：\n- 一线城市（北京、上海、广州、深圳）每人每晚不超过 700 元；其他城市每人每晚不超过 280 元 [1]。\n- 同一次出差只能报销一次住宿费 [2]。\n- 需在出差结束后 10 个工作日内提交报销单，并上传发票和出差审批单 [2]。"
+        }
+      ]
+    },
+    {
+      "id": "fu04",
+      "type": "followup",
+      "sub_type": "multi_turn",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 4,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据《沈阳分公司新员工入职指南》[1]，**入职 5 个工作日内**，由直属主管为新员工分配工作岗位并安排带教导师。\n\n补充：入职当天的流程是前台登记 → 领取工牌与办公用品 → 签订劳动合同与保密协议 → 参观办公区[1]。",
+      "citations": [
+        "onboarding_guide_26.md",
+        "employee_handbook_26.md",
+        "onboarding_guide_26.md",
+        "employee_handbook_26.md",
+        "it_support_policy_26.md"
+      ],
+      "turns": [
+        {
+          "user": "在沈阳分公司，紧急故障 IT 应在多少分钟内响应？",
+          "status": "completed",
+          "answer": "根据《沈阳分公司IT支持与设备管理制度》[1]，员工通过 IT 工单系统提交报修时：\n\n- **紧急故障**（如无法开机、全公司网络中断等）：IT 应在 **20 分钟内**响应；\n- 普通故障：IT 应在 1 个工作日内响应，并在 2 个工作日内给出处理方案。[1]"
+        },
+        {
+          "user": "那入职后几个工作日内分配岗位并安排带教导师？",
+          "status": "completed",
+          "answer": "根据《沈阳分公司新员工入职指南》[1]，**入职 5 个工作日内**，由直属主管为新员工分配工作岗位并安排带教导师。\n\n补充：入职当天的流程是前台登记 → 领取工牌与办公用品 → 签订劳动合同与保密协议 → 参观办公区[1]。"
+        }
+      ]
+    },
+    {
+      "id": "fu05",
+      "type": "followup",
+      "sub_type": "multi_turn",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 4,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据《天津分公司请假管理制度》，员工连续请病假 5 天及以上时，必须提供二级及以上医院出具的病假单 [1]。\n\n此外，员工请病假须在返岗后 2 个工作日内提交医院证明 [1]。",
+      "citations": [
+        "leave_policy_18.md",
+        "leave_policy_18.md",
+        "leave_policy_18.md",
+        "employee_handbook_18.md",
+        "onboarding_guide_18.md"
+      ],
+      "turns": [
+        {
+          "user": "在天津分公司，新密码不得与最近几次使用过的密码相同，这个次数是多少？",
+          "status": "completed",
+          "answer": "根据《天津分公司信息安全规范》，新密码不得与最近 **4 次**使用过的密码相同 [1]。\n\n该规范同时规定，密码长度不得少于 14 位，必须同时包含大小写字母、数字和特殊符号，并且每 120 天更换一次 [1]。"
+        },
+        {
+          "user": "那连续请病假几天及以上需要提供二级及以上医院病假单？",
+          "status": "completed",
+          "answer": "根据《天津分公司请假管理制度》，员工连续请病假 5 天及以上时，必须提供二级及以上医院出具的病假单 [1]。\n\n此外，员工请病假须在返岗后 2 个工作日内提交医院证明 [1]。"
+        }
+      ]
+    },
+    {
+      "id": "fu06",
+      "type": "followup",
+      "sub_type": "multi_turn",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "kw_ok": true,
+        "citation_entity_ok": true
+      },
+      "steps": 4,
+      "tool_calls": [
+        "search_docs",
+        "search_docs"
+      ],
+      "answer": "根据《郑州分公司员工手册（节选）》中关于考勤的规定，员工忘记打卡每月最多可补卡 **2 次**，须在 2 个工作日内提交补卡申请。[1]",
+      "citations": [
+        "employee_handbook_20.md",
+        "leave_policy_20.md",
+        "it_support_policy_20.md",
+        "leave_policy_20.md",
+        "leave_policy_20.md"
+      ],
+      "turns": [
+        {
+          "user": "在郑州分公司，设备损坏或丢失须在几个工作日内报备？",
+          "status": "completed",
+          "answer": "根据《郑州分公司IT 支持与设备管理制度》，设备损坏或丢失须在 **3 个工作日内**报备。[1]"
+        },
+        {
+          "user": "那忘记打卡每月最多补卡几次？",
+          "status": "completed",
+          "answer": "根据《郑州分公司员工手册（节选）》中关于考勤的规定，员工忘记打卡每月最多可补卡 **2 次**，须在 2 个工作日内提交补卡申请。[1]"
+        }
+      ]
+    },
+    {
+      "id": "tk01",
+      "type": "ticket",
+      "sub_type": "ticket_approve",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "approval_seen": true,
+        "ticket_count": 1,
+        "ticket_kw_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "create_ticket"
+      ],
+      "answer": "已为您提交给行政的工单：\n\n- 工单号：tk-aa776d23\n- 标题：三楼会议室投影仪故障，需安排检查维修\n- 优先级：normal\n- 描述：三楼会议室投影仪已损坏，无法正常使用，请安排人员前往检查并维修\n\n如需调整优先级（例如改成 high）或补充细节（如具体故障现象、联系人），告诉我即可。",
+      "citations": [],
+      "turns": [
+        {
+          "user": "帮我给行政提个工单：三楼会议室投影仪坏了，请安排人检查。",
+          "status": "completed",
+          "answer": "已为您提交给行政的工单：\n\n- 工单号：tk-aa776d23\n- 标题：三楼会议室投影仪故障，需安排检查维修\n- 优先级：normal\n- 描述：三楼会议室投影仪已损坏，无法正常使用，请安排人员前往检查并维修\n\n如需调整优先级（例如改成 high）或补充细节（如具体故障现象、联系人），告诉我即可。"
+        }
+      ]
+    },
+    {
+      "id": "tk02",
+      "type": "ticket",
+      "sub_type": "ticket_approve",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "approval_seen": true,
+        "ticket_count": 1,
+        "ticket_kw_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "create_ticket"
+      ],
+      "answer": "工单已经创建好了 ✅\n\n- **工单号**：tk-04473bf4\n- **标题**：打印机报修：打印机频繁卡纸\n- **描述**：打印机频繁卡纸\n- **优先级**：normal\n\n如果问题紧急，或者你想补充打印机所在的具体位置（例如楼层、打印机编号），可以告诉我。我可以帮你新建一个优先级更高的工单，或者补充说明。",
+      "citations": [],
+      "turns": [
+        {
+          "user": "我想报修打印机，麻烦创建一个工单，描述写“打印机频繁卡纸”。",
+          "status": "completed",
+          "answer": "工单已经创建好了 ✅\n\n- **工单号**：tk-04473bf4\n- **标题**：打印机报修：打印机频繁卡纸\n- **描述**：打印机频繁卡纸\n- **优先级**：normal\n\n如果问题紧急，或者你想补充打印机所在的具体位置（例如楼层、打印机编号），可以告诉我。我可以帮你新建一个优先级更高的工单，或者补充说明。"
+        }
+      ]
+    },
+    {
+      "id": "tk03",
+      "type": "ticket",
+      "sub_type": "ticket_approve",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "approval_seen": true,
+        "ticket_count": 1,
+        "ticket_kw_ok": true
+      },
+      "steps": 2,
+      "tool_calls": [
+        "create_ticket"
+      ],
+      "answer": "已为您创建工单，请确认以下信息：\n\n- **工单号**：tk-58ca8763\n- **标题**：新员工工位电脑未到货，请IT跟进\n- **优先级**：normal\n- **描述**：新员工工位电脑至今尚未到货，影响新员工入职后的正常办公。请IT协助查询配送/采购进度并跟进处理。\n\n如需补充新员工姓名、工位号、入职日期等信息，或需要调整优先级（如影响入职当天办公可改为 high），告诉我即可。",
+      "citations": [],
+      "turns": [
+        {
+          "user": "新员工工位电脑还没到，帮我创建工单，让 IT 跟进一下。",
+          "status": "completed",
+          "answer": "已为您创建工单，请确认以下信息：\n\n- **工单号**：tk-58ca8763\n- **标题**：新员工工位电脑未到货，请IT跟进\n- **优先级**：normal\n- **描述**：新员工工位电脑至今尚未到货，影响新员工入职后的正常办公。请IT协助查询配送/采购进度并跟进处理。\n\n如需补充新员工姓名、工位号、入职日期等信息，或需要调整优先级（如影响入职当天办公可改为 high），告诉我即可。"
+        }
+      ]
+    },
+    {
+      "id": "tk04",
+      "type": "ticket",
+      "sub_type": "ticket_reject",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "approval_seen": true,
+        "ticket_count": 0
+      },
+      "steps": 2,
+      "tool_calls": [
+        "create_ticket"
+      ],
+      "answer": "您已取消该操作，工单没有创建。\n\n如果之后还需要更换工位显示器，可以随时告诉我，我会重新为您提交工单。如果您想先了解提工单的流程或所需材料，我也可以帮您查一下相关制度。",
+      "citations": [],
+      "turns": [
+        {
+          "user": "帮我提一个工单：申请更换工位显示器。",
+          "status": "completed",
+          "answer": "您已取消该操作，工单没有创建。\n\n如果之后还需要更换工位显示器，可以随时告诉我，我会重新为您提交工单。如果您想先了解提工单的流程或所需材料，我也可以帮您查一下相关制度。"
+        }
+      ]
+    },
+    {
+      "id": "tk05",
+      "type": "ticket",
+      "sub_type": "ticket_reject",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "approval_seen": true,
+        "ticket_count": 0
+      },
+      "steps": 2,
+      "tool_calls": [
+        "create_ticket"
+      ],
+      "answer": "工单创建操作已取消，工单未创建。\n\n如果需要，请告诉我以下信息，我会再帮你提交：\n- 具体位置（如某分公司、某楼层或某办公室）\n- 空调编号/型号（如有）\n- 方便上门的时间\n\n也可以直接说“重新创建工单”，我会按你补充的信息再次提交。",
+      "citations": [],
+      "turns": [
+        {
+          "user": "麻烦帮我创建工单：空调不制冷，让师傅来看看。",
+          "status": "completed",
+          "answer": "工单创建操作已取消，工单未创建。\n\n如果需要，请告诉我以下信息，我会再帮你提交：\n- 具体位置（如某分公司、某楼层或某办公室）\n- 空调编号/型号（如有）\n- 方便上门的时间\n\n也可以直接说“重新创建工单”，我会按你补充的信息再次提交。"
+        }
+      ]
+    },
+    {
+      "id": "tk06",
+      "type": "ticket",
+      "sub_type": "ticket_reject",
+      "ok": true,
+      "detail": {
+        "tool_ok": true,
+        "approval_seen": true,
+        "ticket_count": 0
+      },
+      "steps": 2,
+      "tool_calls": [
+        "create_ticket"
+      ],
+      "answer": "工单未创建，因为你拒绝了该操作。\n\n如果需要，可以告诉我补充信息，例如具体楼层或茶水间位置、希望的清洗时间、优先级（low / normal / high），我会再帮你重新提交给行政。",
+      "citations": [],
+      "turns": [
+        {
+          "user": "给行政创建一个工单：茶水间饮水机需要清洗。",
+          "status": "completed",
+          "answer": "工单未创建，因为你拒绝了该操作。\n\n如果需要，可以告诉我补充信息，例如具体楼层或茶水间位置、希望的清洗时间、优先级（low / normal / high），我会再帮你重新提交给行政。"
+        }
+      ]
+    }
+  ]
+}
