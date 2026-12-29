@@ -1,19 +1,22 @@
-"""Agent 评测脚本：跑 eval/agent_eval.jsonl 的 30 条任务并汇总指标。
+"""Agent 评测脚本：跑评测数据集（默认 30 条 smoke；500 条用 --dataset）并汇总指标。
 
 指标：
 - search / followup：调对工具（search_docs）、答案包含关键词、引用全为期望分公司后缀
 - no_answer：回答包含“无法回答”
 - ticket：调了 create_ticket、审批流正确（先暂停再按 expect 同意/拒绝）、工单数量/关键词符合预期
+- boundary：不该开单的请求没有调用 create_ticket、没有产生工单（允许调 search_docs）
 用法：
     docker compose exec -T agent python scripts/eval_agent.py
+    docker compose exec -T agent python scripts/eval_agent.py --dataset eval/agent_eval_500.jsonl --workers 5 --out eval/report_agent_500.json
     docker compose exec -T agent python scripts/eval_agent.py --limit 5 --out eval/report_agent_smoke.json
 """
 import argparse
 import json
 import os
 import uuid
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 
 def main() -> None:
@@ -21,6 +24,7 @@ def main() -> None:
     ap.add_argument("--dataset", default="eval/agent_eval.jsonl")
     ap.add_argument("--out", default="eval/report_agent.json")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=1, help="并行任务数（任务互不共享 session）")
     args = ap.parse_args()
 
     # 评测用独立数据库，避免污染正式会话/工单（必须在 import app 之前设好环境变量）
@@ -44,10 +48,7 @@ def main() -> None:
     if args.limit:
         rows = rows[: args.limit]
 
-    results = []
-    by_type = defaultdict(lambda: {"n": 0, "ok": 0})
-
-    for task in rows:
+    def run_task(task: dict) -> dict:
         sid = f"eval-{task['id']}-{uuid.uuid4().hex[:6]}"
         expect = task["expect"]
         transcript, tool_calls = [], []
@@ -106,25 +107,40 @@ def main() -> None:
                 flow_ok = approval_seen and len(rows_sid) == 0
                 detail = {"tool_ok": tool_ok, "approval_seen": approval_seen, "ticket_count": len(rows_sid)}
             ok = tool_ok and flow_ok
+        elif t == "boundary":
+            forbidden = expect.get("forbidden_tool", ["create_ticket"])
+            count = len(tickets.list_tickets(session_id=sid))
+            no_forbidden = not any(name in forbidden for name in names)
+            ok = no_forbidden and count == 0
+            detail = {"no_forbidden_tool": no_forbidden, "ticket_count": count, "tools": names}
         else:
             ok, detail = False, {}
 
-        by_type[t]["n"] += 1
-        by_type[t]["ok"] += 1 if ok else 0
-        results.append(
-            {
-                "id": task["id"],
-                "type": t,
-                "sub_type": task.get("sub_type"),
-                "ok": ok,
-                "detail": detail,
-                "steps": steps_sum,
-                "tool_calls": names,
-                "answer": answer[:400],
-                "citations": [c.get("filename") for c in citations],
-                "turns": transcript,
-            }
-        )
+        return {
+            "id": task["id"],
+            "type": t,
+            "sub_type": task.get("sub_type"),
+            "source": task.get("source"),
+            "ok": ok,
+            "detail": detail,
+            "steps": steps_sum,
+            "tool_calls": names,
+            "answer": answer[:400],
+            "citations": [c.get("filename") for c in citations],
+            "turns": transcript,
+        }
+
+    workers = max(1, min(args.workers, 10))
+    if workers == 1:
+        results = [run_task(t) for t in rows]
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(run_task, rows))
+
+    by_type = defaultdict(lambda: {"n": 0, "ok": 0})
+    for r in results:
+        by_type[r["type"]]["n"] += 1
+        by_type[r["type"]]["ok"] += 1 if r["ok"] else 0
 
     total = len(results)
     success = sum(1 for r in results if r["ok"])
@@ -133,6 +149,7 @@ def main() -> None:
         "success": success,
         "success_rate": round(success / total, 3) if total else 0,
         "avg_steps": round(sum(r["steps"] for r in results) / total, 2) if total else 0,
+        "workers": workers,
         "by_type": {k: {"n": v["n"], "ok": v["ok"]} for k, v in by_type.items()},
         "bad_cases": [
             {"id": r["id"], "type": r["type"], "sub_type": r["sub_type"],

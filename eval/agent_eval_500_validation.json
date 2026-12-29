@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "total": 500,
+  "by_type": {
+    "search": 340,
+    "no_answer": 40,
+    "followup": 60,
+    "ticket": 40,
+    "boundary": 20
+  },
+  "by_sub_type": {
+    "simple": 150,
+    "complex": 60,
+    "multihop": 30,
+    "long_context": 20,
+    "no_answer": 40,
+    "new_simple": 40,
+    "new_complex": 20,
+    "new_multihop": 20,
+    "multi_turn": 60,
+    "ticket_approve": 20,
+    "ticket_reject": 20,
+    "ticket_flow_question": 8,
+    "chitchat": 6,
+    "policy_no_write": 6
+  },
+  "ticket_sub": {
+    "ticket_approve": 20,
+    "ticket_reject": 20
+  },
+  "boundary_sub": {
+    "ticket_flow_question": 8,
+    "chitchat": 6,
+    "policy_no_write": 6
+  },
+  "old_coverage": {
+    "expected": 300,
+    "included": 300
+  },
+  "docs_validation": true,
+  "errors": [],
+  "error_count": 0
+}
