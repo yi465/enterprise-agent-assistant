@@ -102,6 +102,82 @@ def test_graph_multi_turn_memory(monkeypatch):
     assert r2["citations"] == []
 
 
+def test_search_invalid_top_k_returns_tool_error(monkeypatch):
+    # 模型传了非数字 top_k：不能抛异常，应回错误 ToolMessage 且不调用检索
+    called = []
+    monkeypatch.setattr(
+        graph_mod,
+        "search_rag",
+        lambda q, k=None: called.append((q, k)) or {"context": "", "hits": [], "error": False},
+    )
+    fake = FakeLLM(
+        [
+            AIMessage(
+                content="",
+                tool_calls=[
+                    {
+                        "name": "search_docs",
+                        "args": {"query": "在福州分公司，试用期几个月？", "top_k": "abc"},
+                        "id": "c-bad-topk",
+                        "type": "tool_call",
+                    }
+                ],
+            ),
+            AIMessage(content="参数有误，无法完成检索。"),
+        ]
+    )
+    graph = graph_mod.build_graph(llm=fake, checkpointer=MemorySaver())
+    result = graph.invoke(
+        {
+            "messages": [HumanMessage(content="试用期几个月？")],
+            "steps": 0,
+            "citations": [],
+            "session_id": "t-bad-topk",
+            "tool_calls": [],
+        },
+        {"configurable": {"thread_id": "t-bad-topk"}},
+    )
+    assert called == []
+    assert result["tool_calls"][0]["status"] == "error"
+    tool_messages = [m for m in result["messages"] if isinstance(m, ToolMessage)]
+    assert tool_messages and "top_k" in tool_messages[0].content
+    assert result["steps"] == 2
+
+
+def test_search_top_k_is_clamped(monkeypatch):
+    # top_k 超过上限 → clamp 到 5；负数/0 → clamp 到 1
+    captured = []
+    monkeypatch.setattr(
+        graph_mod,
+        "search_rag",
+        lambda q, k=None: captured.append(k) or {"context": "[1] 资料", "hits": [_hit()], "error": False},
+    )
+    fake = FakeLLM(
+        [
+            AIMessage(
+                content="",
+                tool_calls=[
+                    {"name": "search_docs", "args": {"query": "q", "top_k": 99}, "id": "c1", "type": "tool_call"},
+                    {"name": "search_docs", "args": {"query": "q", "top_k": -3}, "id": "c2", "type": "tool_call"},
+                ],
+            ),
+            AIMessage(content="答案 [1]"),
+        ]
+    )
+    graph = graph_mod.build_graph(llm=fake, checkpointer=MemorySaver())
+    graph.invoke(
+        {
+            "messages": [HumanMessage(content="q")],
+            "steps": 0,
+            "citations": [],
+            "session_id": "t-clamp",
+            "tool_calls": [],
+        },
+        {"configurable": {"thread_id": "t-clamp"}},
+    )
+    assert captured == [5, 1]
+
+
 def test_search_inherits_entity_from_history(monkeypatch):
     # 模型补充检索时 query 没带“福州分公司”，工具层应从历史里补上
     captured = {}

@@ -13,12 +13,12 @@
 2. **工具调用**：
    - `search_docs(query, top_k=5)`：**只读**，调用现有企业文档 RAG 后端的 `POST /api/v1/retrieve`，把命中片段编号为 `[1][2]…` 回传给模型；
    - `create_ticket(title, description?, priority?)`：**写操作**，不会直接执行——先由 `interrupt()` 暂停等用户确认，同意后才写入 SQLite 工单表；拒绝则不写；
-   - 工具层兜底：模型改写/补充检索的 query 若丢了“XX分公司/中心”，自动从对话历史继承最近的分公司名并拼成“在XX分公司，query”，避免引用混入别家制度。
+   - 工具层兜底：模型改写/补充检索的 query 若丢了“XX分公司/中心”，自动从对话历史继承最近的分公司名并拼成“在XX分公司，query”，避免引用混入别家制度；`search_docs` 的 `top_k` 做 try/except 与 1~5 夹取，非法值回错误 ToolMessage 不抛 500。
 3. **多轮会话（checkpointer + thread_id）**：`session_id` 作为 `thread_id`，对话历史与中断状态用 `SqliteSaver` 持久化；实测重启容器后同一 `session_id` 追问仍记得上一轮语境。
 4. **人工确认（human-in-the-loop）**：`POST /api/v1/agent/chat` 遇到 `create_ticket` 会返回 `status="awaiting_approval"` + `pending`；调用 `POST /api/v1/agent/approve {session_id, approved}` 恢复图（`Command(resume=...)`），同意才落库。
 5. **可观测字段**：响应带 `status`、`steps`、`tool_calls`（`step/name/args/status`）、`pending`、`citations`。
 6. **评测**：`eval/agent_eval_500.jsonl` 500 条；`scripts/gen_agent_eval_500.py` 生成+校验；`scripts/eval_agent.py` 支持 `--workers` 并发跑并汇总工具调用/关键词/引用实体/拒答/审批流/边界/步数指标。
-7. **测试**：pytest 16 条（假模型/假检索/临时 SQLite，不调真实 API、不污染正式库）。
+7. **测试**：pytest 18 条（假模型/假检索/临时 SQLite，不调真实 API、不污染正式库；含 `search_docs` 的 `top_k` 非法值/夹取 1~5 校验）。
 
 ## 架构
 
@@ -73,7 +73,7 @@ enterprise-agent-assistant/
 │   ├── agent_eval_500_report.json      # 500 条报告（500/500）
 │   └── source/                 # 评测集来源：RAG 中规模 300 题 + 1200 条事实元数据
 ├── docs/Day2-计划.md           # Day 2 设计/接口/测试清单
-├── tests/                      # 16 条 pytest
+├── tests/                      # 18 条 pytest
 ├── docker-compose.yml          # 容器 8010→8000，RAG_BASE_URL 指向宿主机 8000
 ├── Dockerfile / requirements.txt / .env.example / pytest.ini
 └── README.md
@@ -86,7 +86,7 @@ enterprise-agent-assistant/
 ```powershell
 cd D:\AI后端\项目\企业多轮Agent助手\enterprise-agent-assistant
 docker compose up -d --build
-docker compose exec -T agent pytest -q          # 16 passed
+docker compose exec -T agent pytest -q          # 18 passed
 curl.exe http://localhost:8010/healthz
 ```
 

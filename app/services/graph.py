@@ -116,17 +116,24 @@ def build_graph(llm=None, checkpointer=None):
                 if not query:
                     msg, status = "工具参数错误：query 不能为空。", "error"
                 else:
-                    # 工具层兜底：模型改写/补充检索时可能丢掉分公司名 →
-                    # 从对话历史找最近的分公司/中心补成“在XX分公司，query”，防止引用混入别家制度
-                    effective_query = query
-                    if not extract_entity(query):
-                        entity = latest_entity(state.get("messages", []))
-                        if entity:
-                            effective_query = f"在{entity}，{query}"
-                    result = search_rag(effective_query, int(args.get("top_k") or settings.agent_top_k))
-                    citations.extend(result.get("hits", []))
-                    msg = result["context"]
-                    status = "error" if result.get("error") else "ok"
+                    # top_k 参数校验：模型可能传字符串/列表/非法值，不能让 tools_node 直接抛异常
+                    try:
+                        top_k = int(args.get("top_k") or settings.agent_top_k)
+                    except (TypeError, ValueError):
+                        msg, status = "工具参数错误：top_k 必须是整数。", "error"
+                    else:
+                        top_k = max(1, min(top_k, 5))
+                        # 工具层兜底：模型改写/补充检索时可能丢掉分公司名 →
+                        # 从对话历史找最近的分公司/中心补成“在XX分公司，query”，防止引用混入别家制度
+                        effective_query = query
+                        if not extract_entity(query):
+                            entity = latest_entity(state.get("messages", []))
+                            if entity:
+                                effective_query = f"在{entity}，{query}"
+                        result = search_rag(effective_query, top_k)
+                        citations.extend(result.get("hits", []))
+                        msg = result["context"]
+                        status = "error" if result.get("error") else "ok"
             elif name == "create_ticket":
                 if call_id in arg_errors:
                     msg, status = arg_errors[call_id], "error"
